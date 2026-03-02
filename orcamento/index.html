@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Obra Fácil Orçamento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">
+    <img src="asset/logo.png" alt="Obra Fácil Logo">
+    <div class="brand-name">
+      <span class="title">Obra Fácil</span>
+      <span class="subtitle">Orçamento</span>
+    </div>
+  </div>
+  <nav>
+    <a onclick="openModal('modal-sobre')">Sobre</a>
+    <a onclick="openModal('modal-contato')">Contato</a>
+    <a onclick="openModal('modal-privacidade')">Privacidade</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Endereço da obra -->
+  <section class="card">
+    <h3>Endereço da Obra</h3>
+    <input id="addr-rua" placeholder="Rua / Avenida e número">
+    <div class="two-col-row">
+      <input id="addr-bairro" placeholder="Bairro">
+      <input id="addr-cep" placeholder="CEP" maxlength="9">
+    </div>
+    <input id="addr-cidade" placeholder="Cidade / Estado">
+    <button class="btn-save-addr" onclick="saveAddress()">💾 Salvar Endereço</button>
+    <div id="addr-status" class="addr-status"></div>
+  </section>
+
+  <!-- Formulário de itens -->
+  <section class="card">
+    <h3>Orçamento da Obra</h3>
+    <select id="category">
+      <option>Alvenaria</option>
+      <option>Elétrica</option>
+      <option>Hidráulica</option>
+      <option>Mão de Obra</option>
+    </select>
+    <input id="material" placeholder="Material ou serviço">
+    <div class="qty-unit-row">
+      <input id="qty" type="number" placeholder="Quantidade">
+      <select id="unit">
+        <option value="peça">Peça(s)</option>
+        <option value="m">Metro(s) (m)</option>
+        <option value="m²">Metro quadrado (m²)</option>
+        <option value="m³">Metro cúbico (m³)</option>
+        <option value="kg">Quilograma(s) (kg)</option>
+        <option value="t">Tonelada(s) (t)</option>
+        <option value="L">Litro(s) (L)</option>
+        <option value="saco">Saco(s)</option>
+        <option value="caixa">Caixa(s)</option>
+        <option value="rolo">Rolo(s)</option>
+        <option value="hr">Hora(s) (hr)</option>
+        <option value="serviço">Serviço</option>
+      </select>
+    </div>
+    <input id="price" type="number" placeholder="Preço unitário (R$)">
+    <button class="btn-add" onclick="addItem()">Adicionar</button>
+  </section>
+
+  <!-- Lista de itens -->
+  <section class="card">
+    <h3>Itens</h3>
+    <div id="list"></div>
+    <div class="total" id="total">Total: R$ 0,00</div>
+  </section>
+
+  <!-- Ações -->
+  <section class="card card-actions">
+    <button class="btn-pdf" onclick="exportPDF()">📄 Exportar PDF</button>
+    <button class="btn-clear" onclick="clearAll()">🗑 Limpar</button>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Obra Fácil &nbsp;·&nbsp;
+  <a onclick="openModal('modal-sobre')">Sobre</a> &nbsp;·&nbsp;
+  <a onclick="openModal('modal-contato')">Contato</a> &nbsp;·&nbsp;
+  <a onclick="openModal('modal-privacidade')">Política de Privacidade</a>
+</footer>
+
+<!-- MODAL: SOBRE -->
+<div class="modal-overlay" id="modal-sobre">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-sobre')">✕</button>
+    <h2>🏗️ Sobre o Obra Fácil</h2>
+    <p>O <strong>Obra Fácil</strong> é uma ferramenta gratuita e intuitiva para quem precisa organizar orçamentos de obras e reformas de forma rápida, sem complicações.</p>
+    <p>Com ele, você cadastra materiais e serviços por categoria, acompanha o total em tempo real e exporta um relatório profissional em PDF com um único clique.</p>
+    <p>Desenvolvido para profissionais autônomos, engenheiros, arquitetos e donos de obra que querem mais agilidade no dia a dia.</p>
+    <p style="color:#999; font-size:0.8rem;">Versão 1.0 · Elaborado para simplificar seu orçamento de obra.</p>
+  </div>
+</div>
+
+<!-- MODAL: CONTATO -->
+<div class="modal-overlay" id="modal-contato">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-contato')">✕</button>
+    <h2>💬 Fale Conosco</h2>
+    <p>Dúvidas, sugestões ou problemas? Preencha os campos abaixo e envie direto pelo <strong>WhatsApp</strong>.</p>
+    <input type="text" id="contato-nome" placeholder="Seu nome">
+    <textarea id="contato-msg" placeholder="Sua mensagem..." style="height:110px; resize:vertical;"></textarea>
+    <button class="send-btn" onclick="enviarWhatsApp()">
+      <span style="vertical-align:middle; margin-right:6px;">📲</span> Enviar pelo WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- MODAL: PRIVACIDADE -->
+<div class="modal-overlay" id="modal-privacidade">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-privacidade')">✕</button>
+    <h2>🔒 Política de Privacidade</h2>
+    <p><strong>Última atualização:</strong> Janeiro de 2025</p>
+    <p>O Obra Fácil respeita sua privacidade. Esta política descreve como tratamos as informações ao usar nossa ferramenta.</p>
+    <p><strong>Dados coletados:</strong> O Obra Fácil não coleta dados pessoais. Todos os itens inseridos ficam armazenados apenas no seu navegador (localStorage) e não são enviados a nenhum servidor.</p>
+    <p><strong>Exportação de PDF:</strong> O documento gerado é criado localmente no seu dispositivo. Nenhum dado é transmitido externamente.</p>
+    <p><strong>Cookies:</strong> Não utilizamos cookies de rastreamento ou análise de comportamento.</p>
+    <p><strong>Contato:</strong> Dúvidas sobre privacidade? Utilize o formulário de
+      <a href="#" onclick="closeModal('modal-privacidade'); openModal('modal-contato')">contato</a>.
+    </p>
+  </div>
+</div>
+
+<script src="valor.js"></script>
+</body>
+</html>
