@@ -364,6 +364,53 @@ footer a {
 }
 footer a:hover { text-decoration: underline; }
 
+/* ══ TEXTO INFORMATIVO (páginas institucionais) ══ */
+.info-text {
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.info-text-tight {
+  line-height: 1.9;
+}
+
+.contact-intro {
+  line-height: 1.9;
+  margin-bottom: 1rem;
+}
+
+.modal textarea#contato-msg {
+  height: 110px;
+  resize: vertical;
+}
+
+.icon-inline {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.contact-line {
+  line-height: 2;
+  margin-bottom: 1rem;
+}
+
+.contact-line a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+.btn-whatsapp-link {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+  width: 100%;
+}
+
+.version-note {
+  color: #999;
+  font-size: 0.8rem;
+}
+
 /* ══ RESPONSIVO ══ */
 @media (max-width: 540px) {
   nav a { font-size: 0.75rem; padding: 0.35rem 0.5rem; }

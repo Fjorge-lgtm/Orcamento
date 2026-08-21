@@ -18,8 +18,8 @@
     </div>
   </div>
   <nav>
-    <a href="empresa.html">Empresa</a>
-    <a onclick="openModal('modal-sobre')">Sobre</a>
+    <a href="empresa.html">Sobre nós</a>
+    <a onclick="openModal('modal-sobre')">Obra</a>
     <a onclick="openModal('modal-contato')">Contato</a>
     <a onclick="openModal('modal-privacidade')">Privacidade</a>
   </nav>
@@ -48,6 +48,7 @@
       <option>Elétrica</option>
       <option>Hidráulica</option>
       <option>Mão de Obra</option>
+      <option>Pintura</option>
     </select>
     <input id="material" placeholder="Material ou serviço">
     <div class="qty-unit-row">
@@ -87,9 +88,9 @@
 </main>
 
 <footer>
-  © 2026 Obra Fácil &nbsp;·&nbsp;
-  <a href="empresa.html">Empresa</a> &nbsp;·&nbsp;
-  <a onclick="openModal('modal-sobre')">Sobre</a> &nbsp;·&nbsp;
+  © 2026 Fluxoteca Produtos Digitais · CNPJ 68.520.569/0001-11 &nbsp;·&nbsp;
+  <a href="empresa.html">Sobre nós</a> &nbsp;·&nbsp;
+  <a onclick="openModal('modal-sobre')">Obra</a> &nbsp;·&nbsp;
   <a onclick="openModal('modal-contato')">Contato</a> &nbsp;·&nbsp;
   <a onclick="openModal('modal-privacidade')">Política de Privacidade</a>
 </footer>
@@ -102,7 +103,7 @@
     <p>O <strong>Obra Fácil</strong> é uma ferramenta gratuita e intuitiva para quem precisa organizar orçamentos de obras e reformas de forma rápida, sem complicações.</p>
     <p>Com ele, você cadastra materiais e serviços por categoria, acompanha o total em tempo real e exporta um relatório profissional em PDF com um único clique.</p>
     <p>Desenvolvido para profissionais autônomos, engenheiros, arquitetos e donos de obra que querem mais agilidade no dia a dia.</p>
-    <p style="color:#999; font-size:0.8rem;">Versão 1.0 · Elaborado para simplificar seu orçamento de obra.</p>
+    <p class="version-note">Versão 1.0 · Elaborado para simplificar seu orçamento de obra.</p>
   </div>
 </div>
 
@@ -113,9 +114,9 @@
     <h2>💬 Fale Conosco</h2>
     <p>Dúvidas, sugestões ou problemas? Preencha os campos abaixo e envie direto pelo <strong>WhatsApp</strong>.</p>
     <input type="text" id="contato-nome" placeholder="Seu nome">
-    <textarea id="contato-msg" placeholder="Sua mensagem..." style="height:110px; resize:vertical;"></textarea>
+    <textarea id="contato-msg" placeholder="Sua mensagem..."></textarea>
     <button class="send-btn" onclick="enviarWhatsApp()">
-      <span style="vertical-align:middle; margin-right:6px;">📲</span> Enviar pelo WhatsApp
+      <span class="icon-inline">📲</span> Enviar pelo WhatsApp
     </button>
   </div>
 </div>
